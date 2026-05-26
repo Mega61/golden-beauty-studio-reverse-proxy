@@ -1,0 +1,17 @@
+{
+	email juan.daza@goldenbeautystudio.com.co
+	# Para pruebas sin quemar rate limit de Let's Encrypt, descomenta:
+	# acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+}
+
+# Snippet reutilizable para no repetir el bloque TLS en cada sitio
+(cf_tls) {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
+}
+
+finanzas.goldenbeautystudio.com.co {
+	reverse_proxy actual_budget:5006
+	import cf_tls
+}
